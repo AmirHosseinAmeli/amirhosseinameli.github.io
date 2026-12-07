@@ -69,30 +69,50 @@ export const metadata: Metadata = {
   },
 };
 
-// Structured data so search engines connect every spelling of the name to this page.
-const personJsonLd = {
+// Structured data: this page is the profile of one person. It connects every spelling of the
+// name and every profile link (GitHub, LinkedIn, Google Scholar, ...) to this page.
+const profileJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: DATA.name,
-  alternateName: [
-    DATA.fullName,
-    "SeyyedAmirHossein Ameli Kalkhoran",
-    "S. A. Ameli Kalkhoran",
-    "Seyed Amirhossein Ameli",
-    "Amir Hossein Ameli",
-  ],
+  "@type": "ProfilePage",
   url: DATA.url,
-  image: new URL(DATA.avatarUrl, DATA.url).toString(),
-  jobTitle: "Applied Scientist",
-  worksFor: { "@type": "Organization", name: "TomTom" },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "Sharif University of Technology" },
-  address: { "@type": "PostalAddress", addressLocality: "Eindhoven", addressCountry: "NL" },
-  knowsAbout: ["Machine learning", "Foundation models", "Computer vision", "Large language models", "MLOps", "Continual learning"],
-  email: `mailto:${DATA.contact.email}`,
-  // Every profile link (GitHub, LinkedIn, Google Scholar, ...), so search engines can connect them to this page.
-  sameAs: Object.values(DATA.contact.social)
-    .map((social) => social.url)
-    .filter((url) => url.startsWith("http")),
+  name: SITE_TITLE,
+  dateModified: new Date().toISOString().slice(0, 10),
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${DATA.url}/#person`,
+    name: DATA.name,
+    alternateName: [
+      DATA.fullName,
+      "SeyyedAmirHossein Ameli Kalkhoran",
+      "S. A. Ameli Kalkhoran",
+      "Seyed Amirhossein Ameli",
+      "Amir Hossein Ameli",
+    ],
+    url: DATA.url,
+    image: new URL(DATA.avatarUrl, DATA.url).toString(),
+    description: DATA.description,
+    jobTitle: "Applied Scientist",
+    worksFor: { "@type": "Organization", name: "TomTom", sameAs: "https://www.tomtom.com" },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Sharif University of Technology",
+      sameAs: "https://en.wikipedia.org/wiki/Sharif_University_of_Technology",
+    },
+    address: { "@type": "PostalAddress", addressLocality: "Eindhoven", addressCountry: "NL" },
+    knowsAbout: [
+      "Machine learning",
+      "Foundation models",
+      "Generative AI",
+      "Computer vision",
+      "Large language models",
+      "MLOps",
+      "Continual learning",
+    ],
+    email: `mailto:${DATA.contact.email}`,
+    sameAs: Object.values(DATA.contact.social)
+      .map((social) => social.url)
+      .filter((url) => url.startsWith("http")),
+  },
 };
 
 export default function RootLayout({
@@ -112,7 +132,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(profileJsonLd).replace(/</g, "\\u003c"),
           }}
         />
         <ThemeProvider attribute="class" defaultTheme="light">
