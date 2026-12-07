@@ -89,7 +89,10 @@ const personJsonLd = {
   address: { "@type": "PostalAddress", addressLocality: "Eindhoven", addressCountry: "NL" },
   knowsAbout: ["Machine learning", "Foundation models", "Computer vision", "Large language models", "MLOps", "Continual learning"],
   email: `mailto:${DATA.contact.email}`,
-  sameAs: [DATA.contact.social.LinkedIn.url, DATA.contact.social.GitHub.url],
+  // Every profile link (GitHub, LinkedIn, Google Scholar, ...), so search engines can connect them to this page.
+  sameAs: Object.values(DATA.contact.social)
+    .map((social) => social.url)
+    .filter((url) => url.startsWith("http")),
 };
 
 export default function RootLayout({
