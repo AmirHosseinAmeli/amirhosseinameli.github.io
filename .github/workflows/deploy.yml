@@ -31,6 +31,11 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
+      # A plain zip of the finished site, for previewing it on your own computer.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website
+          path: out
 
   deploy:
     needs: build
