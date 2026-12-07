@@ -51,7 +51,7 @@ export const DATA = {
         icon: Icons.linkedin,
         navbar: true,
       },
-      GoogleScholar: {
+      "Google Scholar": {
         name: "Google Scholar",
         url: "https://scholar.google.com/citations?user=FWkLVE4AAAAJ",
         icon: Icons.googleScholar,
