@@ -1,0 +1,94 @@
+name: Add logos (one-time)
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/logos.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  logos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the logos and resize them
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install --quiet pillow
+          mkdir -p /tmp/raw public/logos
+          UA="amirhosseinameli.github.io logo setup (https://github.com/AmirHosseinAmeli/amirhosseinameli.github.io)"
+          curl -fsSL -A "$UA" -o /tmp/raw/tomtom "https://www.tomtom.com/apple-icon.png?apple-icon.013bot5raqzkq.png"
+          curl -fsSL -A "$UA" -o /tmp/raw/navinfo "https://navinfo.eu/wp-content/uploads/2026/05/cropped-cropped-cropped-Favicon.png"
+          curl -fsSL -A "$UA" -o /tmp/raw/sharif "https://upload.wikimedia.org/wikipedia/commons/4/42/Sharif-University-of-Technology.jpg"
+          /tmp/venv/bin/python - <<'EOF'
+          from PIL import Image
+
+          # Extra margin (share of the side) so the round crop on the page keeps the whole emblem.
+          margins = {"tomtom": 0.0, "navinfo": 0.0, "sharif": 0.06}
+
+          for name, margin in margins.items():
+              im = Image.open(f"/tmp/raw/{name}").convert("RGBA")
+              w, h = im.size
+              side = round(max(w, h) * (1 + 2 * margin))
+              fill = im.getpixel((2, 2)) if margin else (0, 0, 0, 0)
+              canvas = Image.new("RGBA", (side, side), fill)
+              canvas.paste(im, ((side - w) // 2, (side - h) // 2))
+              canvas = canvas.resize((160, 160), Image.Resampling.LANCZOS)
+              canvas.save(f"public/logos/{name}.png", optimize=True)
+              print(name, (w, h), "->", canvas.size)
+          EOF
+          ls -la public/logos
+
+      - name: Point the resume data at the logos
+        run: |
+          set -euo pipefail
+          python3 - <<'EOF'
+          path = "src/data/resume.tsx"
+          s = open(path, encoding="utf-8").read()
+
+          def set_logo(s, anchor, url, times):
+              pos = 0
+              for _ in range(times):
+                  i = s.index(anchor, pos)
+                  j = s.index('logoUrl: ""', i)
+                  assert s.count("company:", i + 1, j) == 0 and s.count("school:", i + 1, j) == 0, anchor
+                  s = s[:j] + 'logoUrl: "' + url + '"' + s[j + len('logoUrl: ""'):]
+                  pos = j + 1
+              return s
+
+          def replace_once(s, old, new):
+              assert s.count(old) == 1, old
+              return s.replace(old, new)
+
+          s = set_logo(s, 'company: "TomTom",', "/logos/tomtom.png", 1)
+          s = set_logo(s, 'company: "NavInfo Europe",', "/logos/navinfo.png", 1)
+          s = set_logo(s, 'school: "Sharif University of Technology",', "/logos/sharif.png", 2)
+          s = replace_once(s, "MSc in Artificial Intelligence (GPA 19.42/20)", "MSc in Artificial Intelligence")
+          s = replace_once(
+              s,
+              "Outside work, you'll find me cycling or hiking.",
+              "Outside work, you'll find me at the gym, out hiking, or on the padel court with friends.",
+          )
+          open(path, "w", encoding="utf-8").write(s)
+          EOF
+          git diff
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/logos src/data/resume.tsx
+          cat > /tmp/msg <<'EOF'
+          Add company and university logos, drop the GPA, update hobbies
+
+          Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+          Claude-Session: https://claude.ai/code/session_011jcTUTDHiiDayYQefcVXcY
+          EOF
+          git commit -F /tmp/msg
+          git push
