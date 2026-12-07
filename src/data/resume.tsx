@@ -15,7 +15,7 @@ export const DATA = {
   description:
     "Applied Scientist at TomTom. I build machine learning systems that run in production, from foundation models and computer vision to the pipelines that serve them.",
   summary:
-    "I'm an applied scientist and machine learning engineer based in Eindhoven, Netherlands. At TomTom, I use foundation models and computer vision to automate HD map generation, reducing manual effort by up to 99.9%. Before that, I deployed computer vision models to production on Kubernetes, built active-learning pipelines, and did [research](/#research) on continual learning and privacy-aware image transmission. I hold an [MSc in Artificial Intelligence](/#education) from Sharif University of Technology.\n\nMy full name is Seyyed AmirHossein Ameli Kalkhoran, and I publish as S. A. Ameli Kalkhoran.",
+    "I'm an applied scientist and machine learning engineer based in Eindhoven, Netherlands. At TomTom, I use foundation models and computer vision to automate HD map generation, reducing manual effort by up to 99.9%. Before that, I deployed computer vision models to production on Kubernetes, built active-learning pipelines, and did [research](/#research) on continual learning and privacy-aware image transmission. I hold an [MSc in Artificial Intelligence](/#education) from Sharif University of Technology.",
   avatarUrl: "https://avatars.githubusercontent.com/u/23144038?v=4",
   skills: [
     { name: "Python", icon: Python },
