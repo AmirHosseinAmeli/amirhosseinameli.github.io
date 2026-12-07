@@ -1,6 +1,6 @@
 # amirhosseinameli.github.io
 
-Source of [amirhosseinameli.github.io](https://amirhosseinameli.github.io), the personal website of AmirHossein Ameli (Seyyed AmirHossein Ameli Kalkhoran), Applied Scientist and Machine Learning Engineer.
+Source of [amirhosseinameli.github.io](https://amirhosseinameli.github.io), the personal website of AmirHossein Ameli, Applied Scientist and Machine Learning Engineer.
 
 ## Updating the site
 
