@@ -76,7 +76,7 @@ const profileJsonLd = {
   "@type": "ProfilePage",
   url: DATA.url,
   name: SITE_TITLE,
-  dateModified: new Date().toISOString().slice(0, 10),
+  dateModified: new Date().toISOString(),
   mainEntity: {
     "@type": "Person",
     "@id": `${DATA.url}/#person`,
