@@ -82,7 +82,7 @@ const personJsonLd = {
     "Amir Hossein Ameli",
   ],
   url: DATA.url,
-  image: DATA.avatarUrl,
+  image: new URL(DATA.avatarUrl, DATA.url).toString(),
   jobTitle: "Applied Scientist",
   worksFor: { "@type": "Organization", name: "TomTom" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Sharif University of Technology" },
