@@ -27,7 +27,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build
+      # Retry once: the build downloads fonts from Google, which occasionally fails.
+      - run: pnpm build || (sleep 15 && pnpm build)
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
