@@ -15,7 +15,7 @@ export const DATA = {
   description:
     "Applied Scientist at TomTom. I turn machine learning ideas into reliable systems that run in production.",
   summary:
-    "I'm an applied scientist and machine learning engineer based in Eindhoven, Netherlands. I enjoy the whole journey of a machine learning project: understanding the problem, building and evaluating models, and getting them into production, where they make a difference.\n\nMy background mixes [research](/#research) and engineering, and I hold an [MSc in Artificial Intelligence](/#education) from Sharif University of Technology. Outside work, you'll find me cycling or hiking.",
+    "I'm an applied scientist and machine learning engineer based in Eindhoven, Netherlands. I enjoy the whole journey of a machine learning project: understanding the problem, building and evaluating models, and getting them into production, where they make a difference.\n\nMy background mixes [research](/#research) and engineering, and I hold an [MSc in Artificial Intelligence](/#education) from Sharif University of Technology. Outside work, you'll find me at the gym, out hiking, or on the padel court with friends.",
   avatarUrl: "/profile.jpg",
   skills: [
     { name: "Python", icon: Python },
@@ -70,7 +70,7 @@ export const DATA = {
       badges: [],
       location: "Eindhoven, Netherlands",
       title: "Applied Scientist II",
-      logoUrl: "",
+      logoUrl: "/logos/tomtom.png",
       start: "Oct 2023",
       end: "Present",
       description:
@@ -94,7 +94,7 @@ export const DATA = {
       badges: [],
       location: "Remote",
       title: "Deep Learning Research Engineer (Intern)",
-      logoUrl: "",
+      logoUrl: "/logos/navinfo.png",
       start: "Dec 2022",
       end: "May 2023",
       description:
@@ -117,8 +117,8 @@ export const DATA = {
     {
       school: "Sharif University of Technology",
       href: "https://www.sharif.edu",
-      degree: "MSc in Artificial Intelligence (GPA 19.42/20)",
-      logoUrl: "",
+      degree: "MSc in Artificial Intelligence",
+      logoUrl: "/logos/sharif.png",
       start: "2020",
       end: "2023",
     },
@@ -126,7 +126,7 @@ export const DATA = {
       school: "Sharif University of Technology",
       href: "https://www.sharif.edu",
       degree: "BSc in Electrical Engineering",
-      logoUrl: "",
+      logoUrl: "/logos/sharif.png",
       start: "2015",
       end: "2020",
     },
