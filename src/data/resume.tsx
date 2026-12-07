@@ -15,7 +15,7 @@ export const DATA = {
   description:
     "Applied Scientist at TomTom. I turn machine learning ideas into reliable systems that run in production.",
   summary:
-    "I'm an applied scientist and machine learning engineer based in Eindhoven, Netherlands. At TomTom, I use foundation models and computer vision to automate HD map generation, reducing manual effort by up to 99.9%. Before that, I deployed computer vision models to production on Kubernetes, built active-learning pipelines, and did [research](/#research) on continual learning and privacy-aware image transmission. I hold an [MSc in Artificial Intelligence](/#education) from Sharif University of Technology.",
+    "I'm an applied scientist and machine learning engineer based in Eindhoven, Netherlands. I enjoy the whole journey of a machine learning project: understanding the problem, building and evaluating models, and getting them into production, where they make a difference.\n\nMy background mixes [research](/#research) and engineering, and I hold an [MSc in Artificial Intelligence](/#education) from Sharif University of Technology. Outside work, you'll find me cycling or hiking.",
   avatarUrl: "/profile.jpg",
   skills: [
     { name: "Python", icon: Python },
@@ -74,7 +74,7 @@ export const DATA = {
       start: "Oct 2023",
       end: "Present",
       description:
-        "Automated HD map generation with foundation models and computer vision, reducing manual effort by up to 99.9%. Built reliable end-to-end Databricks workflows with automated quality checks and SLO monitoring. Used prompt engineering to improve foundation-model performance on spatial tasks, and added human-in-the-loop learning with closed-loop feedback to keep improving model accuracy.",
+        "Building and deploying machine learning solutions end to end, from research and prototyping to production pipelines with automated quality checks and monitoring.",
     },
     {
       company: "Autofill Technologies",
