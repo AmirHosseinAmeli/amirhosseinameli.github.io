@@ -13,7 +13,7 @@ export const DATA = {
   location: "Eindhoven, Netherlands",
   locationLink: "https://www.google.com/maps/place/Eindhoven",
   description:
-    "Applied Scientist at TomTom. I build machine learning systems that run in production, from foundation models and computer vision to the pipelines that serve them.",
+    "Applied Scientist at TomTom. I turn machine learning ideas into reliable systems that run in production.",
   summary:
     "I'm an applied scientist and machine learning engineer based in Eindhoven, Netherlands. At TomTom, I use foundation models and computer vision to automate HD map generation, reducing manual effort by up to 99.9%. Before that, I deployed computer vision models to production on Kubernetes, built active-learning pipelines, and did [research](/#research) on continual learning and privacy-aware image transmission. I hold an [MSc in Artificial Intelligence](/#education) from Sharif University of Technology.",
   avatarUrl: "/profile.jpg",
