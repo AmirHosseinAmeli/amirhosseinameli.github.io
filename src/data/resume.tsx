@@ -51,6 +51,12 @@ export const DATA = {
         icon: Icons.linkedin,
         navbar: true,
       },
+      GoogleScholar: {
+        name: "Google Scholar",
+        url: "https://scholar.google.com/citations?user=FWkLVE4AAAAJ",
+        icon: Icons.googleScholar,
+        navbar: true,
+      },
       Email: {
         name: "Send Email",
         url: "mailto:amirahosseinameli@gmail.com",
