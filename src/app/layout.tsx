@@ -20,20 +20,37 @@ const geistMono = Geist_Mono({
   variable: "--font-mono",
 });
 
+const SITE_TITLE = `${DATA.name} - Applied Scientist & Machine Learning Engineer`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: DATA.name,
+    default: SITE_TITLE,
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description,
+  authors: [{ name: DATA.name, url: DATA.url }],
+  keywords: [
+    DATA.name,
+    DATA.fullName,
+    "SeyyedAmirHossein Ameli Kalkhoran",
+    "S. A. Ameli Kalkhoran",
+    "Seyed Amirhossein Ameli",
+    "Amir Hossein Ameli",
+    "Applied Scientist",
+    "Machine Learning Engineer",
+  ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: `${DATA.name}`,
+    title: SITE_TITLE,
     description: DATA.description,
     url: DATA.url,
     siteName: `${DATA.name}`,
     locale: "en_US",
-    type: "website",
+    type: "profile",
+    images: [{ url: DATA.avatarUrl, alt: DATA.name }],
   },
   robots: {
     index: true,
@@ -47,13 +64,32 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: `${DATA.name}`,
-    card: "summary_large_image",
+    title: SITE_TITLE,
+    card: "summary",
   },
-  verification: {
-    google: "",
-    yandex: "",
-  },
+};
+
+// Structured data so search engines connect every spelling of the name to this page.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: DATA.name,
+  alternateName: [
+    DATA.fullName,
+    "SeyyedAmirHossein Ameli Kalkhoran",
+    "S. A. Ameli Kalkhoran",
+    "Seyed Amirhossein Ameli",
+    "Amir Hossein Ameli",
+  ],
+  url: DATA.url,
+  image: DATA.avatarUrl,
+  jobTitle: "Applied Scientist",
+  worksFor: { "@type": "Organization", name: "TomTom" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Sharif University of Technology" },
+  address: { "@type": "PostalAddress", addressLocality: "Eindhoven", addressCountry: "NL" },
+  knowsAbout: ["Machine learning", "Foundation models", "Computer vision", "Large language models", "MLOps", "Continual learning"],
+  email: `mailto:${DATA.contact.email}`,
+  sameAs: [DATA.contact.social.LinkedIn.url, DATA.contact.social.GitHub.url],
 };
 
 export default function RootLayout({
@@ -70,6 +106,12 @@ export default function RootLayout({
           geistMono.variable
         )}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <ThemeProvider attribute="class" defaultTheme="light">
           <TooltipProvider delayDuration={0}>
             <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
