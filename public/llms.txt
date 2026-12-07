@@ -1,0 +1,40 @@
+# AmirHossein Ameli
+
+> AmirHossein Ameli is an applied scientist and machine learning engineer based in Eindhoven, Netherlands. He is an Applied Scientist at TomTom and turns machine learning ideas into reliable systems that run in production.
+
+His full name is Seyyed AmirHossein Ameli Kalkhoran. His papers list him as S. A. Ameli Kalkhoran.
+
+## Experience
+
+- TomTom: Applied Scientist II, October 2023 to present (Eindhoven, Netherlands)
+- Autofill Technologies: AI/ML Engineer, May 2023 to September 2023
+- NavInfo Europe: Deep Learning Research Engineer (Intern), December 2022 to May 2023
+- HARA: Machine Learning Engineer and Data Scientist, February 2022 to December 2022
+
+## Education
+
+- MSc in Artificial Intelligence, Sharif University of Technology, 2020 to 2023
+- BSc in Electrical Engineering, Sharif University of Technology, 2015 to 2020
+
+## Research
+
+- Research Assistant, Imperial College London (remote), July 2020 to March 2023: deep models that encode images so they reach legitimate users securely, even with multiple eavesdroppers. Supervised by Prof. Deniz Gunduz and Prof. Babak Khalaj.
+- Research Assistant, Sharif University of Technology, January 2021 to August 2022: improving continual learning methods with unlabeled data. Supervised by Prof. Mahdieh Soleymani Baghshah.
+
+## Publications
+
+- [Deep Joint Source-Channel Coding for Privacy-Aware End-to-End Image Transmission](https://arxiv.org/abs/2412.17110): IEEE Transactions on Machine Learning in Communications and Networking, 2025. Joint first author.
+- [Secure Deep-JSCC Against Multiple Eavesdroppers](https://ieeexplore.ieee.org/document/10436928): IEEE GLOBECOM, 2023. Joint first author.
+- [A Distinct Unsupervised Reference Model From the Environment Helps Continual Learning](https://arxiv.org/abs/2301.04506): arXiv preprint, 2023.
+
+## Skills
+
+Python, PyTorch, foundation models, LLMs, generative AI, computer vision, NLP, RAG, PySpark, Databricks, Docker, Kubernetes, MLflow, CI/CD, Azure, GCP
+
+## Links
+
+- [Website](https://amirhosseinameli.github.io)
+- [LinkedIn](https://www.linkedin.com/in/amirhosseinameli)
+- [GitHub](https://github.com/AmirHosseinAmeli)
+- [Google Scholar](https://scholar.google.com/citations?user=FWkLVE4AAAAJ)
+- Email: amirahosseinameli@gmail.com
