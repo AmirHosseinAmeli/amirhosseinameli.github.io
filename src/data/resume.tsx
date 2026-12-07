@@ -20,14 +20,12 @@ export const DATA = {
   skills: [
     { name: "Python", icon: Python },
     { name: "PyTorch", icon: undefined },
-    { name: "TensorFlow", icon: undefined },
     { name: "Foundation Models", icon: undefined },
     { name: "LLMs", icon: undefined },
+    { name: "Generative AI", icon: undefined },
     { name: "Computer Vision", icon: undefined },
     { name: "NLP", icon: undefined },
     { name: "RAG", icon: undefined },
-    { name: "Prompt Engineering", icon: undefined },
-    { name: "Fine-tuning", icon: undefined },
     { name: "PySpark", icon: undefined },
     { name: "Databricks", icon: undefined },
     { name: "Docker", icon: Docker },
@@ -36,7 +34,6 @@ export const DATA = {
     { name: "CI/CD", icon: undefined },
     { name: "Azure", icon: undefined },
     { name: "GCP", icon: undefined },
-    { name: "SQL", icon: undefined },
   ],
   navbar: [{ href: "/", icon: HomeIcon, label: "Home" }],
   contact: {
